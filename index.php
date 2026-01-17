@@ -30,7 +30,7 @@ do {
             break;
         case 1:
             echo "¿En qué bar quieres reservar?" . PHP_EOL;
-            echo "[0] - Salir del sistema" . PHP_EOL;
+            echo "[0] - Volver atrás" . PHP_EOL;
             foreach ($bares as $index => $bar) {
                 echo "[" . ($index + 1) . "] - " . $bar->getName() . PHP_EOL;
             }
@@ -43,7 +43,7 @@ do {
             break;
         case 2:
             echo "¿A qué bar quieres ir?" . PHP_EOL;
-            echo "[0] - Salir del sistema" . PHP_EOL;
+            echo "[0] - Volver atrás" . PHP_EOL;
             foreach ($bares as $index => $bar) {
                 echo "[" . ($index + 1) . "] - " . $bar->getName() . PHP_EOL;
             }

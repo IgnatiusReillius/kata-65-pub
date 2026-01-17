@@ -10,3 +10,6 @@ Puedes usar vuestro código fuente de la kata anterior o el de código de ejempl
 
 **Mis comentarios**
 
+Continuando con mi código anterior, he añadido la posibilidad de ir al bar. Esto da como resultado que la reserva desaparece, ya que los comensales se han sentado, han comido y se han ido.
+
+He querido enfrentarme al problema teniendo en cuenta que puede haber más de una reserva con el mismo nombre, en cuya situación se pasa a la 2ª variable: preguntar el número de teléfono.

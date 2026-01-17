@@ -18,7 +18,7 @@
             return "Bar " . $this->name;
         }
 
-        public function addTables(Table ...$tables) :void {
+        public function addTables(Table ...$tables) : void {
             foreach($tables as $index => $table){
                 $this->tables[$index] = clone $table;
             }
@@ -28,7 +28,7 @@
             return $this->tables;
         }
 
-        public function reserveProcess() {
+        public function reserveProcess() : void {
             echo $this->getName() . "." . PHP_EOL;
 
             if(!$this->checkFreeTables()) {
@@ -48,11 +48,9 @@
             $phoneNumber = $this->askForPhoneNumber();
             $this->tables[$tableIndex]->makeReserved($reserveName, $phoneNumber);
 
-            $this->reservedTables[] = $this->tables[$tableIndex];
+            $this->reservedTables[$tableIndex] = $this->tables[$tableIndex];
             
             echo self::ITS_OK . $reserveName . PHP_EOL;
-            print_r($this->tables);
-            print_r($this->reservedTables);
         }
 
         public function goToBar() : void {
@@ -65,40 +63,45 @@
 
             $clientName = $this->askForReserveName();
             $this->lookForNameInReservedTables($clientName);
-            
-            print_r($this->reservedTables);
         }
 
         private function askForPeopleNumber() : int {
-            echo self::ASK_PEOPLE;
             do {
-                $numPeople = strval(readline());
+                $numPeople = strval(readline(self::ASK_PEOPLE));
+
                 if(!is_numeric($numPeople)) {
-                    echo "Lo siento, necesito un número de personas para la reserva.";
+                    echo "Lo siento, necesito un número de personas para la reserva." . PHP_EOL;
                     $numPeople = 0;
                 }
             } while ($numPeople < 1);
+
             return $numPeople;
         }
 
         private function askForReserveName() : string {
             do {
                 $reserveName = strtolower(readline(self::ASK_NAME));
-                if(ctype_digit($reserveName)) {
-                    echo "Lo siento, necesito un nombre apropiado para la reserva.";
-                    $reserveName = 0;
+
+                if(!preg_match('/^[a-záéíóúñ ]+$/iu',$reserveName)) {
+                    echo "Lo siento, necesito un nombre apropiado para la reserva." . PHP_EOL;
+                    $reserveName = '';
                 }
             } while ($reserveName === '');
+
             return $reserveName;
         }
 
         private function askForPhoneNumber() : string {
-            $phoneNumber = readline(self::ASK_NUMBER);
-            if(strlen($phoneNumber) != 9 || !ctype_digit($phoneNumber)) {
-                do {
-                    $phoneNumber = readline("Lo siento, deme un número de teléfono de 9 cifras.");
-                } while (strlen($phoneNumber) != 9 || !ctype_digit($phoneNumber));
-            }
+            do {
+                $phoneNumber = trim(readline(self::ASK_NUMBER));
+
+                if (!preg_match('/^\d{9}$/', $phoneNumber)) {
+                    echo "Lo siento, deme un número de teléfono de 9 cifras." . PHP_EOL;
+                    $phoneNumber = '';
+                }
+
+            } while ($phoneNumber === '');
+
             return $phoneNumber;
         }
 
@@ -143,7 +146,8 @@
 
             if($reserveID >= 0) {
                 echo "Sí, tenemos su mesa preparada. Por aquí." . PHP_EOL;
-                array_splice($this->reservedTables, $reserveID, 1);
+                unset($this->reservedTables[$reserveID]);
+                $this->tables[$reserveID]->freeTable();
                 return;
             }
         }

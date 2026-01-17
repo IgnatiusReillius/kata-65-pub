@@ -40,5 +40,11 @@
             $this->reserveName = $reserveName;
             $this->phoneNumber = $phoneNumber;
         }
+
+        public function freeTable() : void {
+            $this->isReserved = false;
+            $this->reserveName = '';
+            $this->phoneNumber = '';
+        }
     }
 ?>
